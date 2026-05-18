@@ -1221,6 +1221,12 @@ ___( o)&gt;
           historyItem.content = result.message;
         }
       }
+
+      // Clean up any remaining status blocks (may have been orphaned during tool execution)
+      this.removeMessage(loadingId);
+      if (currentStatusBlockId !== loadingId) {
+        this.removeMessage(currentStatusBlockId);
+      }
     } catch (error: any) {
       // Discard error if session changed
       if (SidePanel.sessionId !== currentSessionId) return;

@@ -130,6 +130,9 @@ export class LLMService {
       model: this.config.model,
       messages: messages,
       stream: true,
+      // Disable thinking mode for DeepSeek V4 (default enabled)
+      // Otherwise reasoning_content must be passed back in multi-turn, which we don't support yet
+      thinking: { type: "disabled" },
     };
 
     if (tools && tools.length > 0) {

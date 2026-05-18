@@ -72,7 +72,7 @@ Cursor 让 VS Code 有了灵魂，Zotero Agent 让 Zotero 不再只是文献仓�
 
 ## 配置 AI（5 分钟）
 
-> **注意**：目前仅在豆包模型上充分测试，其他模型（DeepSeek、通义千问等）即将支持。如果你在使用其他模型时遇到问题，欢迎 [反馈](../../issues)。
+> **注意**：豆包和 DeepSeek V4 已充分测试，其他模型（通义千问等）即将支持。如果你在使用其他模型时遇到问题，欢迎 [反馈](../../issues)。
 
 点击右下角 <img src="assets/icon.png" width="20" height="20" alt="icon"> 图标打开对话框，输入以下命令：
 
@@ -86,14 +86,23 @@ Cursor 让 VS Code 有了灵魂，Zotero Agent 让 Zotero 不再只是文献仓�
 /model doubao-seed-2-0-pro-260215
 ```
 
-### 方案二：DeepSeek（便宜）
+### 方案二：DeepSeek V4
 
 1. 注册 [DeepSeek 开放平台](https://platform.deepseek.com/)，创建 API Key
 2. 配置：
+
+**Flash（推荐，便宜，¥1/M 输入 + ¥2/M 输出）：**
 ```
 /apibase https://api.deepseek.com
 /apikey 你的密钥
-/model deepseek-chat
+/model deepseek-v4-flash
+```
+
+**Pro（追求质量，¥12/M 输入 + ¥24/M 输出）：**
+```
+/apibase https://api.deepseek.com
+/apikey 你的密钥
+/model deepseek-v4-pro
 ```
 
 ### 方案三：通义千问
@@ -130,6 +139,12 @@ A: 可以，任何兼容 OpenAI API 格式的服务都能用。
 
 **Q: 论文太长 AI 读不完？**
 A: 建议选中具体段落提问，或使用支持长上下文的模型（如 doubao-seed-2-0-pro）。
+
+## TODO
+
+- [ ] Skill 系统：从 Git 安装/加载 Skill，扩展 Agent 能力
+- [ ] 文献管理：查询、归档、整理
+- [ ] 更多论文源：Semantic Scholar、Google Scholar 等
 
 ## 反馈交流
 

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- **DeepSeek V4 Support** - Tested and verified DeepSeek V4 Flash & Pro models
+- Multi-turn conversation support (chat history sent to LLM)
+
+### Fixed
+- Disabled DeepSeek V4 thinking mode by default (avoids `reasoning_content` error in multi-turn)
+- Fixed orphaned "thinking" status block not being removed after streaming response
+- Fixed loading indicator cleanup after tool execution completes
+
 ## [0.2.0] - 2026-04-21
 
 ### Added

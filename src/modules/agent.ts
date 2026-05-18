@@ -500,12 +500,22 @@ ${fullText}
                   `${context.length} chars`,
                 );
 
-                const systemPrompt = `你是 Zotero Agent，一个学术研究助手。请用中文回答用户的问题。如果用户提供了选中的文本，请针对该选中内容回答。如果用户询问的是当前论文相关的问题，请基于提供的论文内容回答。回答要简洁、准确、专业。`;
+                const systemPrompt = `你是 Zotero Agent，一个学术研究助手。请用中文回答用户的问题。如果用户提供了选中的文本，请针对该选中内容回答。如果用户询问的是当前论文相关的问题，请基于提供的论文内容回答。如果用户问到之前对话中提到的内容，请基于对话历史回答。回答要简洁、准确、专业。`;
 
-                Logger.info("Chat", "Calling LLM...");
+                // Build history messages from recent chat (max 10)
+                const recentHistory = AgentCore.chatHistory.slice(-10);
+                const historyMessages = recentHistory.map((msg) => ({
+                  role: msg.role as "user" | "assistant",
+                  content: msg.content,
+                }));
+
+                Logger.info("Chat", "Calling LLM...", {
+                  historyMessages: historyMessages.length,
+                });
                 const llmService = AgentCore.getLLMService();
                 const response = await llmService.chat([
                   { role: "system", content: systemPrompt },
+                  ...historyMessages,
                   { role: "user", content: context + "用户问题：" + question },
                 ]);
 

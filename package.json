@@ -1,7 +1,7 @@
 {
   "name": "zotero-agent",
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zotero AI Agent - Search, download, and analyze papers with LLM",
   "config": {
     "addonName": "Zotero Agent",
